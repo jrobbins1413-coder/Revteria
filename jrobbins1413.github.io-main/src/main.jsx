@@ -8,25 +8,25 @@ const TEAL='#2F7D4A', AMBER='#5B8C5A', BLUE='#3F9460';
 /* ---------- Starting data: edit these to customize ---------- */
 const SEED={
  courses:[
-  {name:'Pre-Calculus',credits:4,when:'MWF 9:00–10:10',format:'In person',grade:'A-'},
-  {name:'Intro to Computing',credits:3,when:'Tue/Thu 11:00–12:15',format:'Hybrid',grade:'A'},
-  {name:'US History',credits:3,when:'Tue/Thu 2:00–3:15',format:'Online',grade:'B+'},
-  {name:'Microeconomics',credits:3,when:'Mon/Wed 1:00–2:15',format:'In person',grade:'B'}],
+  {name:'Class 1',credits:4,when:'Mon / Wed / Fri · 9:00–10:10',format:'In person',grade:'A-'},
+  {name:'Class 2',credits:3,when:'Tue / Thu · 11:00–12:15',format:'Hybrid',grade:'A'},
+  {name:'Class 3',credits:3,when:'Tue / Thu · 2:00–3:15',format:'Online',grade:'B+'},
+  {name:'Class 4',credits:3,when:'Mon / Wed · 1:00–2:15',format:'In person',grade:'B'}],
  tasks:[
-  {id:1,title:'Unit circle problem set',course:'Pre-Calculus',due:'2027-01-22',status:'To Do'},
-  {id:2,title:'Python lab 1: variables',course:'Intro to Computing',due:'2027-01-25',status:'In Progress'},
-  {id:3,title:'Supply and demand quiz',course:'Microeconomics',due:'2027-01-28',status:'To Do'},
-  {id:4,title:'Reconstruction reading response',course:'US History',due:'2027-02-01',status:'To Do'}],
+  {id:1,title:'Assignment 1',course:'Class 1',due:'2027-01-22',status:'To Do'},
+  {id:2,title:'Assignment 2',course:'Class 2',due:'2027-01-25',status:'In Progress'},
+  {id:3,title:'Assignment 3',course:'Class 4',due:'2027-01-28',status:'To Do'},
+  {id:4,title:'Assignment 4',course:'Class 3',due:'2027-02-01',status:'To Do'}],
  projects:[
-  {id:1,name:'LED and breadboard basics',needs:['LED','Resistor','Breadboard','Jumper wire','Battery','Push button'],col:'In Progress',priority:'High',tags:'Circuits',steps:[['Gather parts',true],['Light one LED with a resistor',true],['Series and parallel circuits',false],['Add a push button',false]]},
-  {id:2,name:'Grade and unit converter CLI',needs:['Computer'],col:'Idea',priority:'Medium',tags:'Python, Math',steps:[['Plan menu',false],['Convert units',false],['Weighted grades',false]]},
-  {id:3,name:'Trig and unit circle visualizer',needs:['Computer'],col:'Idea',priority:'Medium',tags:'Math, Python',steps:[['Draw circle',false],['Animate angle',false],['Plot sine wave',false]]}],
+  {id:1,name:'Project 1',needs:['Part A','Part B','Part C','Part D','Part E','Part F'],col:'In Progress',priority:'High',tags:'General',steps:[['Step 1',true],['Step 2',true],['Step 3',false],['Step 4',false]]},
+  {id:2,name:'Project 2',needs:['Computer'],col:'Idea',priority:'Medium',tags:'Code, Math',steps:[['Step 1',false],['Step 2',false],['Step 3',false]]},
+  {id:3,name:'Project 3',needs:['Computer'],col:'Idea',priority:'Medium',tags:'Math, Code',steps:[['Step 1',false],['Step 2',false],['Step 3',false]]}],
  goals:[
-  {id:1,name:'Finish spring with a 3.5 GPA',type:'Academic',pct:0,auto:'gpa',target:3.5},
-  {id:2,name:'Run a 5K without stopping',type:'Fitness',pct:55},
-  {id:3,name:'Build three circuit projects',type:'Project',pct:0,auto:'projects',target:3,tag:'Circuits'}],
+  {id:1,name:'Academic target',type:'Academic',pct:0,auto:'gpa',target:3.5},
+  {id:2,name:'Fitness target',type:'Fitness',pct:55},
+  {id:3,name:'Complete three general projects',type:'Project',pct:0,auto:'projects',target:3,tag:'General'}],
  journal:[true,true,false,false,false,false,false],
- info:{name:'EE Student',start:'2027-01-11',end:'2027-05-07',week:'',earned:18,total:128,studied:11,studyGoal:18,gpa:3.4,weight:'',height:'',brightspace:'https://www.d2l.com',notebook:'https://notebooklm.google.com'},
+ info:{name:'Student',start:'2027-01-11',end:'2027-05-07',week:'',earned:18,total:128,studied:11,studyGoal:18,gpa:3.4,weight:'',height:'',brightspace:'https://www.d2l.com',notebook:'https://notebooklm.google.com'},
  chat:[],
  notes:[],
  memoryOn:true,
@@ -35,13 +35,13 @@ const SEED={
  completed:[]
 };
 const IDEAS=[
- ['Voltage divider explorer','Circuits, Math',['Calculate the ratio','Build it','Compare meter readings'],['Resistor','Breadboard','Battery','Multimeter']],
- ['Resistor color code decoder','Python, Circuits',['Map colors','Parse bands','Test with real resistors'],['Computer','Resistor']],
- ['Arduino night light','Circuits, C++',['Wire a photoresistor','Read the analog value','Switch the LED'],['Arduino','Photoresistor','LED','Resistor']],
- ['555 timer blinker','Circuits',['Read the datasheet','Wire astable mode','Change the blink rate'],['555 timer','LED','Resistor','Capacitor','Breadboard']]];
+ ['Sample project A','General, Math',['Step 1','Step 2','Step 3'],['Part A','Part B','Part C','Part D']],
+ ['Sample project B','Code, General',['Step 1','Step 2','Step 3'],['Computer','Part A']],
+ ['Sample project C','General, Code',['Step 1','Step 2','Step 3'],['Part A','Part E','Part B']],
+ ['Sample project D','General',['Step 1','Step 2','Step 3'],['Part G','Part B','Part A','Part H','Part C']]];
 
 /* ---------- Helpers and shared components ---------- */
-const KEY='ee-command-center-v1';
+const KEY='revteria-v1';
 const load=()=>{try{const x={...SEED,...JSON.parse(localStorage.getItem(KEY))};return {...x,info:{...SEED.info,...x.info},projects:x.projects.map(p=>({needs:SEED.projects.find(s=>s.name===p.name)?.needs,difficulty:'Medium',...p})),goals:x.goals.map(g=>({...SEED.goals.find(s=>s.id===g.id&&s.name===g.name),...g}))}}catch{return SEED}};
 const goalPct=(g,d)=>{let v=g.pct;
  if(g.auto==='gpa')v=100*d.info.gpa/(g.target||4);
@@ -74,7 +74,7 @@ function Overview({d,set,go}){
  return <>
   <Card><div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
    <Ring v={semesterPct(i)} label="Semester progress" sub={i.start+' to '+i.end} c={BLUE}/>
-   <Ring v={100*i.earned/i.total} label="EE degree credits" sub={`${i.earned} of ${i.total}`}/>
+   <Ring v={100*i.earned/i.total} label="Degree credits" sub={`${i.earned} of ${i.total}`}/>
    <Ring v={100*i.studied/i.studyGoal} label="Weekly study goal" sub={`${i.studied} of ${i.studyGoal} hours`} c={AMBER}/>
    <Ring v={72} label="Recovery" sub="Placeholder" c={light(72,34,67)}/></div></Card>
   <div className="grid md:grid-cols-2 gap-4">
@@ -82,7 +82,7 @@ function Overview({d,set,go}){
      <input type="checkbox" checked={t.status==='Done'} onChange={e=>set('tasks',edit(d.tasks,t.id,{status:e.target.checked?'Done':'To Do'}))}/>
      <span className={'flex-1 '+(t.status==='Done'?'line-through text-neutral-500':'')}>{t.title}<span className="block text-xs text-neutral-300">{t.course}</span></span>
      <span className="text-neutral-400">{t.due.slice(5)}</span></label>)}</Card>
-   <Card title="Active EE project" right={<Btn onClick={()=>go('Projects')}>Open board</Btn>}>
+   <Card title="Active project" right={<Btn onClick={()=>go('Projects')}>Open board</Btn>}>
     {p?<><p className="mb-1">{p.name}</p><p className="text-sm text-neutral-400 mb-3">Next: {p.steps.find(s=>!s[1])?.[0]||'All milestones done'}</p><Bar v={done(p)}/></>:<p className="text-sm text-neutral-400">Move a project to In Progress to see it here.</p>}</Card>
   </div>
   <Card title="Weekly check-in"><div className="grid grid-cols-7 gap-2">{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((day,k)=>
@@ -168,13 +168,13 @@ function Projects({d,set,setD}){
  const run=async(id,fn)=>{setBusy(id);setErr('');try{await fn()}catch(e){setErr(e.message||'The AI request failed. Try again.')}setBusy(null)};
  const select=p=>run(p.id,async()=>{const r=await askAI(`${context()} The student selected the project "${p.name}". Milestones: ${p.steps.map(s=>s[0]).join('; ')}. Explain it in under 120 words and decide its priority for this student. Reply with JSON only: {"explanation":"","priority":"Low|Medium|High","difficulty":"Easy|Medium|Hard","needs":["short part name"]}`);
   up(p.id,{col:'In Progress',info:r.explanation,priority:r.priority||p.priority,difficulty:r.difficulty||p.difficulty,...(!p.needs?.length&&{needs:r.needs||[]})})});
- const regen=p=>run(p.id,async()=>{const r=await askAI(`${context()} The student rejected "${p.name}". Suggest one new electrical engineering project to replace it. ${rules} Reply with JSON only: ${SHAPE}`);
+ const regen=p=>run(p.id,async()=>{const r=await askAI(`${context()} The student rejected "${p.name}". Suggest one new project to replace it. ${rules} Reply with JSON only: ${SHAPE}`);
   if(!r.name)throw new Error('The AI did not suggest a project. Try again.');
-  setD(x=>({...x,denied:remember(x.denied,p.name),projects:edit(x.projects,p.id,{name:r.name,tags:r.tags||'Circuits',difficulty:r.difficulty,priority:r.priority,needs:r.needs||[],steps:(r.steps||[]).map(s=>[s,false]),info:''})}))});
+  setD(x=>({...x,denied:remember(x.denied,p.name),projects:edit(x.projects,p.id,{name:r.name,tags:r.tags||'General',difficulty:r.difficulty,priority:r.priority,needs:r.needs||[],steps:(r.steps||[]).map(s=>[s,false]),info:''})}))});
  const another=()=>run('suggest',async()=>{const skipped=[...seen,idea.name];setSeen(skipped);
-  try{const r=await askAI(`${context()} Already shown this session and skipped: ${skipped.join(', ')}. Recommend the single best next electrical engineering project for this student. ${rules} Reply with JSON only: ${SHAPE}`);
+  try{const r=await askAI(`${context()} Already shown this session and skipped: ${skipped.join(', ')}. Recommend the single best next project for this student. ${rules} Reply with JSON only: ${SHAPE}`);
    if(!r.name||blocked(r.name)||skipped.some(x=>sameName(x,r.name)))throw new Error('The AI repeated a project. Try again.');
-   setIdea({name:r.name,tags:r.tags||'Circuits',steps:r.steps?.length?r.steps:['Plan','Build','Test'],needs:r.needs||[]});
+   setIdea({name:r.name,tags:r.tags||'General',steps:r.steps?.length?r.steps:['Step 1','Step 2','Step 3'],needs:r.needs||[]});
   }catch(e){const next=IDEAS.find(i=>!blocked(i[0])&&!skipped.some(x=>sameName(x,i[0])));if(next){setIdea(fromIdea(next));setErr((e.message||'The AI request failed.')+' Showing a built-in idea instead.');return}throw e}});
  const toggle=(p,k)=>{const steps=p.steps.map((s,j)=>j===k?[s[0],!s[1]]:s),complete=steps.every(s=>s[1]);
   setD(x=>({...x,completed:complete?remember(x.completed,p.name):forget(x.completed,p.name),projects:edit(x.projects,p.id,{steps,col:complete?'Completed':'In Progress'})}))};
@@ -185,7 +185,7 @@ function Projects({d,set,setD}){
    <div className="flex gap-2"><Btn disabled={added} onClick={()=>add(idea.name,idea.tags,idea.steps,idea.needs)}>{added?'On your board':'Add to board'}</Btn>
    {!added&&<Btn disabled={isDenied||busy!==null} onClick={()=>{deny(idea.name);another()}}>Not interested</Btn>}</div></div>
    {(finished.length>0||(d.denied||[]).length>0||mem.length>0)&&<p className="text-xs text-neutral-500 mt-3">Suggestions use {finished.length} completed and {(d.denied||[]).length} rejected projects{mem.length>0&&<> and {mem.length} AI memory {mem.length===1?'note':'notes'}</>}.{(d.denied||[]).length>0&&<> <button className="underline" onClick={()=>set('denied',[])}>Clear rejected list</button></>}</p>}</Card>
-  <div className="flex gap-2"><input className="w-72" placeholder="Your own project name" value={name} onChange={e=>setName(e.target.value)}/><Btn onClick={()=>{if(name.trim()){add(name.trim(),'Circuits',['Plan','Build','Test']);setName('')}}}>Add project</Btn></div>
+  <div className="flex gap-2"><input className="w-72" placeholder="Your own project name" value={name} onChange={e=>setName(e.target.value)}/><Btn onClick={()=>{if(name.trim()){add(name.trim(),'General',['Step 1','Step 2','Step 3']);setName('')}}}>Add project</Btn></div>
   {err&&<p className="text-sm text-neutral-300">{err}</p>}
   <div className="grid md:grid-cols-3 gap-4 items-start">{['Idea','In Progress','Completed','Saved'].map(col=><div key={col} className="space-y-3"><h2 className="font-semibold">{col==='Saved'?'Saved for later':col}</h2>
    {d.projects.filter(p=>p.col===col).map(p=><Card key={p.id}><p className="font-medium">{p.name}</p>
@@ -206,7 +206,7 @@ function Supplies({d,set}){
  const [name,setName]=useState(''),[qty,setQty]=useState(1),[budget,setBudget]=useState(20),[busy,setBusy]=useState(false),[ideas,setIdeas]=useState([]),[msg,setMsg]=useState('');
  const add=()=>{if(!name.trim())return;set('supplies',[...d.supplies,{id:Date.now(),name:name.trim(),qty}]);setName('');setQty(1)};
  const suggest=async max=>{setBusy(true);setMsg('');setIdeas([]);
-  try{const out=await askAI(`Suggest 3 beginner to intermediate electrical engineering projects for a student.
+  try{const out=await askAI(`Suggest 3 beginner to intermediate projects for a student.
 Supplies owned: ${JSON.stringify(d.supplies.map(s=>s.qty+' x '+s.name))}
 Courses: ${COURSES(d).join(', ')}
 ${max?`The student can spend up to $${max} total per project on new parts.`:'Use ONLY the supplies owned. "buy" must be empty. Return fewer projects, or none, if the supplies are not enough.'}
@@ -216,18 +216,18 @@ Reply with JSON only: {"projects":[{"name":"","why":"","difficulty":"Easy|Medium
   }catch(e){setMsg(e.message||'Could not get ideas. Try again.')}
   setBusy(false)};
  return <>
-  <Card title="My supplies"><div className="flex gap-2 mb-3"><input className="flex-1" placeholder="Part, e.g. 220 ohm resistor" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==='Enter'&&add()}/><input type="number" min="1" aria-label="Quantity" className="w-20" value={qty} onChange={e=>setQty(+e.target.value)}/><Btn onClick={add}>Add supply</Btn></div>
+  <Card title="My supplies"><div className="flex gap-2 mb-3"><input className="flex-1" placeholder="Item, e.g. notebook or part" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==='Enter'&&add()}/><input type="number" min="1" aria-label="Quantity" className="w-20" value={qty} onChange={e=>setQty(+e.target.value)}/><Btn onClick={add}>Add supply</Btn></div>
    {!d.supplies.length&&<p className="text-sm text-neutral-400">Nothing listed yet. Add what you have, or tell the AI chat.</p>}
    {d.supplies.map(s=><div key={s.id} className="flex gap-3 items-center py-2 text-sm"><span className="flex-1">{s.name}</span><input type="number" min="0" aria-label={s.name+' quantity'} className="w-20" value={s.qty} onChange={e=>set('supplies',edit(d.supplies,s.id,{qty:+e.target.value}))}/><button aria-label={'Delete '+s.name} className="text-neutral-500" onClick={()=>set('supplies',d.supplies.filter(x=>x.id!==s.id))}><Icon n="Trash2"/></button></div>)}</Card>
   <Card title="Find a project"><div className="flex gap-2 flex-wrap items-center"><Btn disabled={busy||!d.supplies.length} onClick={()=>suggest(0)}>Use what I have</Btn><span className="text-sm text-neutral-400 ml-3">Budget $</span><input type="number" min="1" aria-label="Budget in dollars" className="w-24" value={budget} onChange={e=>setBudget(+e.target.value)}/><Btn disabled={busy||budget<=0} onClick={()=>suggest(budget)}>Include new parts</Btn></div>
    <p className="mt-3 text-sm text-neutral-400">{busy?'Thinking…':msg}</p></Card>
-  {ideas.map(p=><Card key={p.name} title={p.name} right={<Btn disabled={d.projects.some(x=>x.name===p.name)} onClick={()=>set('projects',[...d.projects,{id:Date.now(),name:p.name,tags:'Circuits',col:'Idea',priority:p.priority||'Medium',difficulty:p.difficulty,needs:p.needs||[],steps:(p.steps||[]).map(s=>[s,false])}])}>{d.projects.some(x=>x.name===p.name)?'On your board':'Add to board'}</Btn>}>
+  {ideas.map(p=><Card key={p.name} title={p.name} right={<Btn disabled={d.projects.some(x=>x.name===p.name)} onClick={()=>set('projects',[...d.projects,{id:Date.now(),name:p.name,tags:'General',col:'Idea',priority:p.priority||'Medium',difficulty:p.difficulty,needs:p.needs||[],steps:(p.steps||[]).map(s=>[s,false])}])}>{d.projects.some(x=>x.name===p.name)?'On your board':'Add to board'}</Btn>}>
    <p className="text-sm text-neutral-400">{p.why}</p>
    {p.buy?.map(b=><div key={b.part} className="flex flex-wrap gap-3 mt-2 text-sm"><span className="flex-1">{b.part}, about ${b.price}</span>{STORES.map(([n,u])=><a key={n} className="underline text-neutral-300" href={u+encodeURIComponent(b.part)} target="_blank" rel="noreferrer">{n}</a>)}</div>)}</Card>)}
  </>;
 }
 
-/* ---------- AI chat: Claude reads the dashboard and updates it with these tools ---------- */
+/* ---------- AI chat: reads the dashboard and updates it with these tools ---------- */
 const S={type:'string'}, N={type:'number'};
 const obj=(properties,required)=>({type:'object',properties,required});
 const same=(a,b)=>a.toLowerCase()===String(b).toLowerCase();
@@ -249,7 +249,7 @@ function makeTools(start,setD,log){
   tool('complete_step','Tick a milestone on a project.',{project:S,step:S},['project','step'],({project,step})=>{const p=find('projects','name',project);
    if(!p.steps.some(s=>same(s[0],step)))throw new Error('No such step');
    return apply(x=>({...x,projects:x.projects.map(q=>q.id===p.id?{...q,col:q.col==='Idea'?'In Progress':q.col,steps:q.steps.map(s=>same(s[0],step)?[s[0],true]:s)}:q)}),'Completed: '+step)}),
-  tool('add_project','Add a new project idea with milestones.',{name:S,tags:S,steps:{type:'array',items:S}},['name','steps'],({name,tags='Circuits',steps})=>
+  tool('add_project','Add a new project idea with milestones.',{name:S,tags:S,steps:{type:'array',items:S}},['name','steps'],({name,tags='General',steps})=>
    apply(x=>({...x,projects:[...x.projects,{id:Date.now(),name,tags,col:'Idea',priority:'Medium',steps:steps.map(s=>[s,false])}]}),'Project: '+name)),
   tool('save_supply','Set how many of a part the student owns. qty 0 removes it.',{name:S,qty:N},['name','qty'],({name,qty})=>
    apply(x=>{const rest=x.supplies.filter(s=>!same(s.name,name));return {...x,supplies:qty>0?[...rest,{id:Date.now()+Math.random(),name,qty}]:rest}},'Supply: '+qty+' x '+name)),
@@ -274,11 +274,11 @@ function Chat({d,set,setD}){
  const msgs=d.chat.filter(m=>!m.text.startsWith('Hi! Ask me about classes'));
  return <Card title="AI chat" right={<Btn onClick={()=>set('chat',[])}>Clear chat</Btn>} className="max-w-3xl w-full mx-auto">
   <div className="h-[55vh] overflow-y-auto flex flex-col-reverse"><div className="space-y-4">
-   <p className="text-sm text-neutral-400">Tell me what you did or what’s coming up, and I’ll update your dashboard. For example: “I studied 2 hours of Pre-Calc.” What I remember about you is managed in Settings.</p>
+   <p className="text-sm text-neutral-400">Tell me what you did or what’s coming up, and I’ll update your dashboard. For example: “I studied 2 hours for Class 1.” What I remember about you is managed in Settings.</p>
    {msgs.map((m,i)=><div key={i} className={'max-w-[80%] text-sm '+(m.me?'ml-auto w-fit bg-[#222] rounded-lg p-3':'')}><p className="whitespace-pre-line">{m.text}</p>{m.log?.map((l,j)=><p key={j} className="text-xs text-neutral-500 mt-1">✓ {l}</p>)}</div>)}
    {busy&&<p className="text-sm whitespace-pre-line text-neutral-400">Thinking…</p>}</div></div>
   {ask&&<div className="bg-[#1C1C1C] rounded p-3 mt-3 text-sm"><p>Apply these changes?</p>{ask.log.map((l,i)=><p key={i} className="text-neutral-400">{l}</p>)}<div className="flex gap-2 mt-2"><Btn onClick={()=>{ask.fns.forEach(f=>setD(f));push({me:false,text:'Saved.',log:ask.log});setAsk(null)}}>Apply</Btn><Btn onClick={()=>setAsk(null)}>Cancel</Btn></div></div>}
-  <div className="flex gap-2 flex-wrap my-3">{['Break down my week','Suggest a weekend EE project','Quiz me on Pre-Calculus'].map(c=><Btn key={c} disabled={busy} onClick={()=>send(c)}>{c}</Btn>)}</div>
+  <div className="flex gap-2 flex-wrap my-3">{['Break down my week','Suggest a weekend project','Quiz me on Class 1'].map(c=><Btn key={c} disabled={busy} onClick={()=>send(c)}>{c}</Btn>)}</div>
   <div className="flex gap-2"><input className="flex-1" placeholder="What did you get done?" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send(q)}/><Btn disabled={busy} onClick={()=>send(q)}>Send</Btn></div></Card>;
 }
 
@@ -309,7 +309,7 @@ function Health({d}){
   <div className="flex justify-end"><span className="text-xs bg-[#1A1A1A] text-neutral-400 rounded px-2 py-1">{g?.connected?'Garmin key accepted, sample data shown':'Garmin not connected, sample data shown'}</span></div>
   <Card><div className="grid grid-cols-3 gap-4"><Ring v={v.sleep} label="Sleep" sub={v.sleepTime} c={light(v.sleep,60,80)}/><Ring v={v.recovery} label="Recovery" sub="Red under 34, green from 67" c={light(v.recovery,34,67)}/><Ring v={v.strain} label="Strain" sub={'Target '+strainTarget(v.recovery).join('–')+'%'} zone={strainTarget(v.recovery)}/></div></Card>
   <div className="grid md:grid-cols-2 gap-4">
-   <Card title="Today's activities">{[['Easy run','7:10 AM, 28 min'],['Strength session','5:30 PM, 40 min'],['Walk to campus','8:40 AM, 15 min']].map(([a,b])=><div key={a} className="flex justify-between py-2 border-b border-[#262626] text-sm"><span>{a}</span><span className="text-neutral-400">{b}</span></div>)}</Card>
+   <Card title="Today's activities">{[['Activity 1','7:10 AM, 28 min'],['Activity 2','5:30 PM, 40 min'],['Activity 3','8:40 AM, 15 min']].map(([a,b])=><div key={a} className="flex justify-between py-2 border-b border-[#262626] text-sm"><span>{a}</span><span className="text-neutral-400">{b}</span></div>)}</Card>
    <Card title="Health metrics"><div className="grid grid-cols-2 gap-4">{[['HRV',v.hrv+' ms'],['Resting HR',v.restingHr+' bpm'],['Steps',v.steps.toLocaleString()],['Sleep duration',v.sleepTime]].map(([a,b])=><div key={a}><div className="text-2xl font-semibold">{b}</div><div className="text-xs text-neutral-400">{a}</div></div>)}</div></Card></div>
   <Body d={d} v={v}/>
   <Card title="Where Garmin data will plug in"><p className="text-sm text-neutral-400">Garmin Connect → your small backend (keeps the key secret) → JSON summary → <code className="text-neutral-300">{'{ sleep, recovery, strain, hrv, restingHr, steps }'}</code> → the gauges above. Replace the sample values in the Health component with that response.</p></Card>
@@ -321,7 +321,7 @@ function Goals({d,set}){
  const i=d.info;
  return <>
   <Card title="Semester GPA"><p className="text-sm mb-2">{i.gpa} of 4.0</p><Bar v={25*i.gpa} c={BLUE}/></Card>
-  <Card title="Engineering Broad Field degree credits"><p className="text-sm mb-2">{i.earned} of {i.total}</p><Bar v={100*i.earned/i.total}/></Card>
+  <Card title="Degree credits"><p className="text-sm mb-2">{i.earned} of {i.total}</p><Bar v={100*i.earned/i.total}/></Card>
   <Card title="Long-term goals" right={<Btn onClick={()=>set('goals',[...d.goals,{id:Date.now(),name:'New goal',type:'Academic',pct:0}])}>Add goal</Btn>}>
    {d.goals.map(g=><div key={g.id} className="py-3 border-t border-[#262626]"><div className="flex gap-2 mb-2 items-center">
     <input aria-label="Goal" className="flex-1" value={g.name} onChange={e=>set('goals',edit(d.goals,g.id,{name:e.target.value}))}/>
@@ -347,8 +347,8 @@ function Settings({d,set,replace,compact,setCompact}){
    <p className="text-xs text-neutral-500 mt-1 mb-4">When on, AI chat can save lasting facts you tell it, and both AI chat and Projects suggestions read them. When off, saved notes are not sent to the AI and chat cannot save new ones. Notes stay here until you delete them.</p>
    <div className="flex gap-2 mb-3"><input className="flex-1" aria-label="New memory note" placeholder="Something the AI should know, like: I prefer hands-on projects" value={note} onChange={e=>setNote(e.target.value)} onKeyDown={e=>e.key==='Enter'&&!e.nativeEvent.isComposing&&addNote()}/><Btn onClick={addNote}>Add</Btn></div>
    {notes.map((n,i)=><div key={n+i} className="flex gap-2 items-center py-2 border-t border-[#262626] text-sm"><span className="flex-1">{n}</span><button aria-label={'Delete memory: '+n} className="text-neutral-500" onClick={()=>set('notes',notes.filter((_,j)=>j!==i))}><Icon n="Trash2"/></button></div>)}
-   {!notes.length&&<p className="text-sm text-neutral-400">Nothing saved yet. Tell AI chat something like “remember that I like Arduino projects,” or add a note above.</p>}</Card>
-  <Card title="API connections"><p className="text-sm text-neutral-400">Gemini and Garmin keys live in Vercel under Settings, Environment Variables, never in this page.</p></Card>
+   {!notes.length&&<p className="text-sm text-neutral-400">Nothing saved yet. Tell AI chat something like “remember that I like project ideas,” or add a note above.</p>}</Card>
+  <Card title="API connections"><p className="text-sm text-neutral-400">AI and Garmin keys live in Vercel under Settings, Environment Variables, never in this page.</p></Card>
   <Card title="Backup"><div className="flex gap-2 mb-3"><Btn onClick={doExport}>Export JSON</Btn><Btn onClick={doImport}>Import JSON</Btn></div>
    <textarea aria-label="Backup JSON" className="w-full h-40 text-xs" placeholder="Paste a backup here, then choose Import JSON" value={json} onChange={e=>setJson(e.target.value)}/><p className="text-sm text-neutral-300">{msg}</p></Card>
  </>;
